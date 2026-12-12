@@ -1,0 +1,11 @@
+{
+  "k": 2,
+  "linkage": "ward",
+  "init": "k-means++",
+  "n_init": 20,
+  "max_iter": 300,
+  "tol": 0.0001,
+  "seed": 42,
+  "transform": "alr",
+  "features": ["Na2O", "CaO", "K2O", "MgO", "Al2O3", "SiO2"]
+}

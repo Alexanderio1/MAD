@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verre · Кластеризация стекла</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 60 60" width="58" height="58" aria-hidden="true">
+          <g stroke="#8ce1cd" fill="none" stroke-width="2" stroke-linejoin="round">
+            <path
+              d="M22 6h16v4h-2v10c0 5 11 8 11 17 0 8-6 14-11 14v3H24v-3c-5 0-11-6-11-14 0-9 11-12 11-17V10h-2z"
+            />
+            <path d="M24 10h12M23 23h14M24 51h12M15 33q15 6 30 0M14 37q16 6 32 0" />
+            <path d="M28 25q-13 15 0 25M32 25q13 15 0 25" opacity=".6" />
+          </g>
+        </svg>
+        <div>
+          <span class="kicker">VERRE &nbsp; / &nbsp; ФРАНЦИЯ &nbsp; · &nbsp; IX–XVII ВВ.</span>
+          <h1>Кластеризация стекла</h1>
+        </div>
+      </div>
+      <div class="file">
+        <span>398 сосудов &nbsp;·&nbsp; 15 мест находок</span>
+        <button id="download" disabled>↓ &nbsp; Метки CSV</button
+        ><button id="json" disabled>↓ &nbsp; Расчёт JSON</button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <form id="form">
+          <div class="row">
+            <h2>Параметры</h2>
+            <button type="button" id="reset">↺ Сбросить</button>
+          </div>
+          <div class="row top">
+            <label for="k">Число кластеров <i>k</i></label
+            ><output id="kval" for="k">2</output>
+          </div>
+          <input id="k" type="range" min="2" max="8" step="1" />
+          <div id="ticks" class="row"></div>
+          <fieldset>
+            <legend>Иерархия</legend>
+            <label
+              >Способ объединения<select id="linkage">
+                <option value="ward">Вард (Ward)</option>
+                <option value="average">Средняя связь</option>
+                <option value="complete">Полная связь</option>
+                <option value="single">Одиночная связь</option>
+              </select></label
+            >
+          </fieldset>
+          <fieldset>
+            <legend>k-средних</legend>
+            <label
+              >Начальные центры<select id="init">
+                <option value="k-means++">k-means++</option>
+                <option value="random">Случайные</option>
+              </select></label
+            >
+            <div class="two">
+              <label title="Число независимых инициализаций. Сохраняется решение с наименьшей инерцией"
+                >Запуски<input type="number" required id="n_init" min="1" max="100"
+              /></label>
+              <label title="Начальное состояние генератора для воспроизводимости"
+                >Зерно (seed)<input type="number" required id="seed" min="0" max="4294967295"
+              /></label>
+              <label title="Максимум итераций Ллойда за один запуск"
+                >Лимит шагов<input type="number" required id="max_iter" min="1" max="3000"
+              /></label>
+              <label title="Относительный допуск для остановки при малом сдвиге центров"
+                >Допуск (tol)<input type="number" required id="tol" min="0.000000001" max="1" step="any"
+              /></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Подготовка данных</legend>
+            <label
+              >Шкала перед стандартизацией<select id="transform">
+                <option value="alr">ALR · относительно SiO₂</option>
+                <option value="clr">CLR · относительно геом. среднего</option>
+                <option value="raw">Исходные проценты</option>
+              </select></label
+            >
+            <div id="features"></div>
+            <small>Минимум 3 оксида. Для ALR нужен SiO₂.</small>
+          </fieldset>
+          <button id="run" type="submit">Пересчитать</button>
+          <div id="status" role="status"></div>
+        </form>
+      </aside>
+      <section>
+        <nav aria-label="Результаты">
+          <button data-page="overview" class="active">Сравнение</button>
+          <button data-page="profiles">Кластеры</button>
+          <button data-page="sweep">Выбор k</button>
+          <button data-page="data">Данные</button>
+        </nav>
+        <div id="view" aria-live="polite">Идёт расчёт…</div>
+        <footer>
+          РГР &nbsp;·&nbsp; Методы анализа данных &nbsp; / &nbsp; А. Е. Костоломов &nbsp;·&nbsp; АВТ-314
+        </footer>
+      </section>
+    </main>
+    <div id="tip" hidden></div>
+    <script src="app.js"></script>
+  </body>
+</html>
