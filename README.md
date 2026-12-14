@@ -2,6 +2,10 @@
 
 **[Открыть отчёт в PDF, 18 страниц](RGR_Kostolomov_AVT-314.pdf)** · [Скачать PDF](https://github.com/Alexanderio1/MAD/raw/refs/heads/main/RGR_Kostolomov_AVT-314.pdf)
 
+**[Разбор кода и запуск на Mac в VS Code, 77 страниц](MAD-code.pdf)** · [Скачать разбор в PDF](https://github.com/Alexanderio1/MAD/raw/refs/heads/main/MAD-code.pdf)
+
+Для запуска проекта из GitHub на Mac откройте раздел 3 на странице 2. На странице 11 есть оглавление со ссылками на разбор каждого файла.
+
 Расчётно-графическая работа по дисциплине «Методы анализа данных». Костоломов Александр Евгеньевич, АВТ-314, НГТУ, 2026.
 
 [Редактируемый DOCX](report/RGR_Kostolomov_AVT-314.docx) · [Демонстрация и вопросы к защите](DEFENSE.md) · [Источник данных](data/README.md)
