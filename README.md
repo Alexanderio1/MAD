@@ -1,12 +1,14 @@
 # Кластеризация французского стекла IX–XVII веков
 
-**[Скачать проект для Mac и VS Code в ZIP](https://github.com/Alexanderio1/MAD/raw/refs/heads/main/MAD-Mac-VSCode.zip)** · В архиве есть приложение, данные, отчёт, разбор кода и настройки отладки.
+**[Скачать проект для Mac и VS Code с выбором расстояния](https://github.com/Alexanderio1/MAD/raw/refs/heads/main/MAD-Mac-VSCode.zip)** · ZIP включает приложение, данные, отчёт, обновлённый разбор кода и настройки отладки.
 
 Распакуйте `MAD-Mac-VSCode.zip`, откройте папку `MAD` в VS Code и выполните в терминале `bash start-mac.sh`. Для первого запуска нужны Python 3.12 и интернет. Подробная инструкция есть в `START_HERE.md` внутри архива.
 
+В версии из архива выберите «Иерархия → Полная связь», затем измените «Расстояние» и нажмите «Пересчитать». Доступны евклидово, манхэттенское расстояния и расстояние Чебышёва. Для Варда доступно только евклидово расстояние. Готовый пример с манхэттенским расстоянием запускается командой `bash start-mac.sh --config experiment.json`. Подробности есть в `DISTANCES.md`.
+
 **[Открыть отчёт в PDF, 18 страниц](RGR_Kostolomov_AVT-314.pdf)** · [Скачать PDF](https://github.com/Alexanderio1/MAD/raw/refs/heads/main/RGR_Kostolomov_AVT-314.pdf)
 
-**[Разбор кода и запуск на Mac в VS Code, 77 страниц](MAD-code.pdf)** · [Скачать разбор в PDF](https://github.com/Alexanderio1/MAD/raw/refs/heads/main/MAD-code.pdf)
+**[Разбор базовой версии из репозитория, 77 страниц](MAD-code.pdf)** · [Скачать разбор в PDF](https://github.com/Alexanderio1/MAD/raw/refs/heads/main/MAD-code.pdf)
 
 Для запуска на Mac из клонированного репозитория откройте раздел 3 на странице 2. На странице 11 есть оглавление со ссылками на разбор каждого файла.
 
